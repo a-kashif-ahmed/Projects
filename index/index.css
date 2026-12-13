@@ -1,0 +1,1601 @@
+@font-face {
+    font-family: 'Dots';
+    src: url('./Resources/LED\ Dot-Matrix\ 400.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+:root {
+    --ani: slideIn 1s ease-in-out
+}
+
+/* --- PRELOADER CONTAINER --- */
+#preloader {
+    position: fixed;
+    inset: 0;
+    background: black;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    overflow: hidden;
+}
+
+/* --- LOADER --- */
+.loader {
+    position: relative;
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #dce0e0, white);
+    animation: rotate 1.2s linear infinite;
+    box-shadow: 0 0 15px rgba(229, 235, 233, 0.6);
+}
+
+/* Inner dark core */
+.loader::before {
+    content: '';
+    position: absolute;
+    inset: 6px;
+    background: #0a0a0a;
+    border-radius: 50%;
+}
+
+/* Faint pulse ring */
+.loader::after {
+    content: '';
+    position: absolute;
+    inset: -10px;
+    border-radius: 50%;
+    border: 2px solid rgba(0, 255, 204, 0.3);
+    animation: pulse 1.8s ease-out infinite;
+}
+
+/* --- ANIMATIONS --- */
+@keyframes rotate {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+        opacity: 1;
+    }
+
+    100% {
+        transform: scale(1.6);
+        opacity: 0;
+    }
+}
+
+/* Optional: glowing text under the loader */
+.loader-text {
+    position: absolute;
+    top: calc(50% + 60px);
+    color: #f6ffff;
+    font-family: 'DOTS', monospace;
+    letter-spacing: 2px;
+    font-size: 14px;
+    animation: blink 1.5s infinite;
+}
+
+@keyframes blink {
+    50% {
+        opacity: 0.4;
+    }
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+html {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+}
+
+
+
+body {
+    /* background: rgb(240, 245, 245); */
+    background: #0D0D0D;
+    margin: 0%;
+    padding: 0%;
+    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+    overflow-x: hidden;
+    color: #EDEDED;
+
+}
+
+body.blur {
+    filter: blur(1px);
+
+
+}
+
+.everything {
+    margin-top: 7%;
+}
+
+.divHid {
+    list-style: none;
+}
+
+#title {
+    padding: 2%;
+    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+
+    background: #0D0D0D;
+    margin: -1.7%;
+    background-image: "pexels";
+
+}
+
+.dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+.dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background: white;
+    list-style: none;
+    padding: 8px 0;
+    margin: 0;
+    border-radius: 6px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    min-width: 180px;
+}
+
+.dropdown-menu li a {
+    display: block;
+    padding: 8px 16px;
+    text-decoration: none;
+    color: #333;
+}
+
+.dropdown-menu li a:hover {
+    background: #f0f0f0;
+}
+
+/* From Uiverse.io by KshitijAdhikaree */
+/* The switch - the box around the slider */
+/* .switch-container {
+    position: fixed;
+    display: inline-block;
+    width: 3.5em;
+    height: 2em;
+
+        border: #388087 2px solid;
+        border-radius: 30px;
+        top: 2%;
+        right: 2%; 
+
+  }
+
+  
+  /* Hide default HTML checkbox  */
+/* .switch-container input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+  }
+  
+  The slider 
+  .switch-container .slider {
+    
+    --background: linear-gradient(to right, inherit);
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--background);
+    transition: background-color 0.5s;
+    border-radius: 30px;
+  
+  }
+  
+  .switch-container .slider:before {
+    position: absolute;
+    content: "";
+    height: 1.4em;
+    width: 1.4em;
+    border-radius: 50%;
+    left: 10%;
+    bottom: 15%;
+    box-shadow: inset 15px -4px 0px 15px #f8ea27;
+    background: var(--background);
+
+    transition: transform 0.5s, box-shadow 0.5s;
+  }
+
+  
+  .switch-container input:checked + .slider {
+    background-color: #000;
+  }
+  
+  .switch-container input:checked + .slider:before {
+    transform: translateX(100%);
+    box-shadow: inset 8px -4px 0px 0px #f8f8f4;
+  }
+   */
+#welcome {
+    color: #FFFFFF;
+    /* Example for secondary text */
+
+    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    animation: slideIn .85s ease-in-out;
+}
+
+#authoris {
+    margin-top: 3%;
+    height: 1%;
+    /*This part is important for centering*/
+    display: grid;
+    place-items: center;
+}
+
+.typing-demo {
+    width: 330px;
+    animation: typing 2s steps(15), blink .5s step-end infinite alternate;
+    white-space: nowrap;
+
+    overflow: hidden;
+    border-right: 3px solid rgb(255, 255, 255);
+    /* font-family: 'Dots'; */
+    font-size: 2em;
+}
+
+#react-root {
+    width: auto;
+    white-space: nowrap;
+    padding: 2%;
+    font-size: x-large;
+    overflow: hidden;
+    /* font-family: monospace; */
+    font-size: 18px;
+    color: #EDEDED;
+    font-family: "DOTS";
+    /* Example for secondary text */
+
+
+}
+
+/* .dark-mode {
+    background-color: black;
+    color: white;
+  } */
+
+@keyframes typing {
+    from {
+        width: 0
+    }
+
+}
+
+
+@keyframes blink {
+    50% {
+        border-color: transparent
+    }
+}
+
+#down {
+    position: fixed;
+    bottom: 2%;
+    right: 2%;
+    padding: 10px 20px;
+    background-color: #388087;
+    color: #f3f3f3;
+    border: none;
+    border-radius: 9%;
+    box-shadow: 5px 5px grey;
+    font-size: 16px;
+    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+    animation: slideIn .85s ease-in-out;
+}
+
+#down a {
+    text-decoration: none;
+    color: inherit;
+
+}
+
+#typnam {
+    color: #FFFFFF;
+    /* Example for secondary text */
+
+    font-family: 'Dots', 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+
+}
+
+#socials {
+    display: flex;
+    justify-content: center;
+
+    margin-left: 1%;
+    background: #0D0D0D;
+    z-index: 0;
+    margin-bottom: 4%;
+}
+
+#socials a {
+    padding: .33%;
+    margin: 0%;
+    display: block;
+    text-align: center;
+    max-width: 7%;
+    animation: slideIn .85s ease-in-out;
+    filter: invert(1);
+    z-index: 0;
+}
+
+
+
+#socials a:hover {
+
+    color: black;
+}
+
+#nav {
+    display: inline-flex;
+    justify-content: center;
+    top: 0;
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    box-shadow: 5px 5px 5px 5px #0D0D0D;
+    width: 100%;
+    height: 10%;
+    position: fixed;
+    overflow: scroll;
+    overflow-x: hidden;
+    z-index: 10;
+
+
+
+
+
+}
+
+
+#nav a {
+    padding: 2%;
+    margin: 0%;
+    display: block;
+    text-align: center;
+    text-decoration: none;
+    color: #999999;
+    /* Example for secondary text 
+    animation: slideIn 0.85s ease-in-out;
+    border-radius: 10px; */
+    padding-bottom: 4px;
+    background-image: linear-gradient(rgb(214, 203, 203), rgb(162, 162, 162));
+    background-size: 0% 2px;
+    background-position: left bottom;
+    background-repeat: no-repeat;
+    transition: background-size 0.3s ease;
+    font-family: "DOTS";
+    -webkit-overflow-scrolling: inherit;
+
+
+
+}
+
+
+
+#nav a:hover {
+
+    font-family: "DOTS";
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    color: #FFFFFF;
+    /* only animates color */
+    /* border-bottom: 1px dotted #FAFAFA; */
+    background-size: 100% 2px;
+    transition: 0.4s ease-in-out;
+    font-size: large;
+
+}
+
+h6 {
+    padding-left: 15%;
+    padding: auto;
+}
+
+#certi,
+#ab,
+#proj,
+#contact {
+    margin: 1%;
+    padding: 4%;
+    margin-top: 0%;
+    padding-top: 0%;
+}
+
+.appproject,
+.softproject,
+.webproject {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+#ab {
+    border: 1px solid #999999;
+    border-radius: 10px;
+    color: #d7d7d7;
+
+}
+
+.abo {
+    display: flex;
+
+}
+
+#ab:hover {
+    transform: translateY(-10px);
+    border-color: rgba(120, 144, 156, 0.5);
+    box-shadow: 0 10px 30px rgba(220, 221, 222, 0.2);
+}
+
+
+#ab p {
+    display: flex;
+    justify-content: center;
+}
+
+#ab h4 {
+
+    margin-top: 4%;
+}
+
+
+
+#k1 {
+    width: 60%;
+    height: 80%;
+
+}
+
+#k1:hover {
+    width: 70%;
+    height: 90%;
+}
+
+#n2 {
+    margin-top: 5%;
+    display: flex;
+    justify-content: center;
+    color: #FFFFFF;
+    /* Example for text */
+    font-family: 'DOTS';
+    font-weight: 900;
+}
+
+#n4 {
+    padding: 1%;
+    display: flex;
+    justify-content: center;
+    color: #333333;
+
+}
+
+#e4,
+#e3,
+#e2 {
+    width: 60%;
+    height: 80%;
+    /* border:#388087 2px solid; */
+    position: relative;
+    cursor: pointer;
+    animation: slideIn 1s ease-in-out;
+    filter: invert(1);
+
+}
+
+#urlp li,
+#zocostop li,
+#blogp li,
+#finalp li,
+#attendp li,
+#prodp li,
+#paynouncep li {
+    padding: 3%;
+
+}
+
+#r6 {
+    position: relative;
+    padding: 7%;
+    margin: inherit;
+    cursor: pointer;
+    width: 70%;
+    font-size: larger;
+    color: #cbc5c5f7;
+    border: 1px solid white;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 30px 0px rgba(0, 0, 0, 0.1);
+    -webkit-backdrop-filter: blur(5px);
+    border-radius: 10px;
+    opacity: 0.7;
+    
+}
+
+#r6:hover {
+    transform: translateY(-20px);
+    width: 80%;
+    color: #FAFAFA;
+    border-color: rgba(120, 144, 156, 0.5);
+    box-shadow: 0 10px 30px rgba(220, 221, 222, 0.2);
+    opacity: 1;
+    transition: border 0.3s ease-in-out;
+}
+
+.gradImg {
+
+    filter: invert(1);
+    width: 20%;
+    height: 20%;
+}
+
+#r5 {
+    overflow: break-word;
+    position: relative;
+    padding: 7%;
+    margin: inherit;
+    background-color: #c2edce;
+    background: inherit;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    border: 10px solid linear-gradient(90deg, rgba(248, 249, 54, 1) 0%, rgba(54, 249, 247, 1) 64%);
+    cursor: pointer;
+    color: #FFFFFF;
+    border-radius: 10px;
+}
+
+#r4 {
+    overflow: break-word;
+    position: relative;
+    padding: 7%;
+    margin: inherit;
+    background: inherit;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    border: 10px solid linear-gradient(90deg, rgba(248, 249, 54, 1) 0%, rgba(54, 249, 247, 1) 64%);
+    cursor: pointer;
+    color: #FFFFFF;
+    border-radius: 10px;
+}
+
+#huihui {
+    width: 30%;
+    height: 10%;
+    animation: slideX 1s ease-in-out;
+    filter: invert(1);
+
+}
+
+#edu {
+    padding: 1%;
+    max-height: .1%;
+
+}
+
+#i3 {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    padding: 5%;
+    margin-left: 3.5%;
+
+    color: #EDEDED;
+
+}
+
+#i4 {
+    display: flex;
+    justify-content: center;
+    margin: 0%;
+    padding: 3%;
+    margin-bottom: 0%;
+    padding-bottom: 0%;
+    list-style: disc;
+}
+
+
+
+
+#skills {
+    border-top: #EDEDED 2px dotted;
+    border-bottom: hsl(0, 0%, 97%) 2px dotted;
+    white-space: nowrap;
+    background: inherit;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    overflow: hidden;
+    position: relative;
+    opacity: 0.87;
+
+}
+
+
+#skillset {
+    display: inline-flex;
+    position: relative;
+    animation: scroll-left 27s linear infinite;
+
+
+}
+
+#skillset img {
+    margin: auto;
+    margin-top: 4%;
+    margin-bottom: 4%;
+    padding-left: 1%;
+    margin-left: 10%;
+}
+
+#skills:hover {
+    opacity: 1;
+
+}
+
+#skills span {
+    margin: 17%;
+}
+
+
+
+/* Smooth zoom effect */
+#skillset img {
+    transition: transform 0.3s ease, opacity 0.3s ease;
+    transform-origin: center;
+}
+
+
+
+
+
+@keyframes scroll-left {
+    from {
+        transform: translateX(7%);
+    }
+
+    to {
+        transform: translateX(-400%);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #skillset {
+        animation: none;
+    }
+}
+
+/* .card {  
+    box-shadow: 2px 6px 8px 2px rgba(0,0,0,0.2);  
+    transition: 0.2s;  
+    width: 35%;  
+    background-color: white;  
+    margin: 10px;  
+    }   */
+#s1,
+#s2,
+#s3,
+#s4,
+#s5,
+#s6,
+#s7,
+#s8,
+#s9 {
+    width: 10%;
+    height: 10%;
+    margin: 3%;
+    margin-left: 10%;
+    padding: 2.3%;
+    filter: invert(1);
+
+}
+
+/* 
+
+#s9 {
+    width: 7.5%;
+    height: 3%;
+    margin: 2%;
+} */
+
+#urlp,
+#finalp,
+#attendp,
+#blogp,
+#zocostop,
+#prodp,
+#paynouncep {
+    padding: 2rem;
+    margin: 3%;
+    background: rgba(255, 255, 255, 0.05);
+    /* Very faint white */
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 30px 0px rgba(0, 0, 0, 0.1);
+    -webkit-backdrop-filter: blur(5px);
+    color: #cbc5c5f7;
+    border-radius: 15px;
+    animation: slideIn 1.7s ease-in-out;
+    max-width: 40%;
+    margin-left: 7%;
+    border: 1px solid #999999;
+    font-size: small;
+    overflow-y: auto;
+    transition: transform 0.3s ease;
+
+
+}
+
+iframe {
+    width: 100%;
+    height: 100%;
+}
+
+#urlp:hover,
+#finalp:hover,
+#attendp:hover,
+#blogp:hover,
+#zocostop:hover,
+#prodp:hover,
+#paynouncep:hover {
+    /* scale: 103%; */
+    transform: translateY(-10px);
+    /* Lift effect on hover */
+    border-color: rgba(120, 144, 156, 0.5);
+    box-shadow: 0 10px 30px rgba(220, 221, 222, 0.2);
+
+}
+
+
+::-webkit-scrollbar {
+    width: 1px;
+    border: .5px solid #d5d5d5;
+
+
+}
+
+::-webkit-scrollbar-track {
+    border-radius: 0;
+    background: #0D0D0D;
+}
+
+::-webkit-scrollbar-thumb {
+    border-radius: 10px;
+    background: #779797;
+}
+
+::-webkit-scrollbar-thumb:horizontal {
+    background: red;
+    border-radius: 1px;
+}
+
+#attendp {
+    margin-top: 10%;
+}
+
+#urlp a,
+#blogp a,
+#zocostop a,
+#prodp a,
+#paynouncep a {
+    display: inline-block;
+    padding: 10px 20px;
+    color: #c5a059;
+    /* Using that premium muted gold */
+    text-decoration: none;
+    border: 1px solid #c5a059;
+    border-radius: 4px;
+    /* Slight roundness looks more modern than sharp corners */
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: all 0.2s ease-in-out;
+
+}
+
+
+#urlp h3,
+#finalp h3,
+#attendp h3,
+#blogp h3,
+#zocostop h3,
+#prodp h3,
+#paynouncep h3 {
+    color: #EDEDED;
+    font-weight: 700;
+    font-family: "DOTS";
+}
+
+.pimg {
+    margin: 2.5%;
+    padding: 2.5%;
+    width: 90%;
+    height: 40%;
+    border-radius: 20px;
+}
+
+#f1,
+#f2 :hover {
+    border: 4px black solid;
+}
+#linked,
+#nptel,
+#infosys {
+    padding: 2rem;
+    margin: 3%;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 30px 0px rgba(0, 0, 0, 0.1);
+    -webkit-backdrop-filter: blur(5px);
+    color: #cbc5c5f7;
+    border-radius: 15px;
+    animation: slideIn 1.7s ease-in-out;
+    width:100%;
+    margin-left: 7%;
+    border: 1px solid #999999;
+    font-size: small;
+    overflow-y: auto;
+    transition: transform 0.3s ease;
+
+}
+
+#linked li,
+#nptel li,
+#infosys li{
+    padding: 2% ;
+}
+
+#linked h3,
+#nptel h3,
+#infosys h3 {
+    color: #EDEDED;
+}
+#linked:hover,
+#nptel:hover,
+#infosys:hover{
+    transform: translateY(-10px);
+    
+    border-color: rgba(120, 144, 156, 0.5);
+    box-shadow: 0 10px 30px rgba(220, 221, 222, 0.2);
+}
+
+#cd1,
+#cd2,
+#cd3 {
+    display: inline-block;
+    padding: 10px 20px;
+    color: #c5a059;
+    /* Using that premium muted gold */
+    text-decoration: none;
+    border: 1px solid #c5a059;
+    border-radius: 4px;
+    /* Slight roundness looks more modern than sharp corners */
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: all 0.2s ease-in-out;
+}
+
+
+#contact {
+    margin: -1%;
+    display: flex;
+    justify-content: right;
+    padding: 2%;
+    margin-top: 0%;
+    padding-top: 0%;
+
+    /* Example for secondary text */
+    background: #0d0d0d;
+    color: #EDEDED;
+    margin-top: 0;
+    margin-bottom: 0;
+    margin-right: 0;
+    animation: slideX 1s ease-in-out;
+
+}
+
+#n0 {
+    margin-top: 10%;
+    display: flex;
+    justify-content: center;
+    color: #FFFFFF;
+    /* Example for text */
+    font-family: 'DOTS';
+    font-weight: 900;
+    display: flex;
+
+}
+
+#ucm {
+    display: flex;
+    justify-content: left;
+}
+
+#form {
+    margin: 0%;
+    margin-right: 0%;
+    padding-right: 10%;
+    padding: 2%;
+    display: flex;
+    justify-content: right;
+}
+
+form input {
+    box-shadow: 5px 5px 5px 5px inherit;
+    border-radius: 25px;
+    background-color: inherit;
+    color: #FFFFFF;
+    padding: 7%;
+}
+
+form select {
+    box-shadow: 5px 5px 5px 5px inherit;
+    border-radius: 25px;
+    background-color: inherit;
+    color: black;
+}
+
+form select:hover {
+    background-color: inherit;
+}
+
+form textarea {
+    box-shadow: 5px 5px 5px 5px inherit;
+    border-radius: 5px;
+    background-color: inherit;
+    color: black;
+}
+
+form input[type=submit] {
+    margin: 10%;
+    background-color: inherit;
+    color: #999999;
+}
+
+form input[type=submit] :hover {
+    background-color: yellowgreen;
+    color: cornsilk;
+}
+
+form a {
+    color: #FFFFFF;
+}
+
+select {
+    background-color: inherit;
+}
+
+#gcq {
+    background: #0d0d0d;
+    margin: -1.0%;
+}
+
+#x1 {
+    width: 10%;
+    height: 35%;
+    filter: invert(1);
+}
+
+
+.link {
+    display: inline-block;
+
+}
+
+.link:hover {
+    background-size: 100% 2px;
+}
+
+
+#x2 {
+    margin-left: 10%;
+    margin-top: 5%;
+    width: 10%;
+    height: 7%;
+    border-radius: 200%;
+    margin-right: 2%;
+
+
+
+}
+
+#x2:hover {
+    width: 15%;
+    height: 15%;
+}
+
+footer {
+    color: white;
+    text-align: center;
+    margin: 0%;
+    margin-right: -2%;
+}
+
+
+@keyframes moc {
+    0% {
+        transform: translate(0%, 0);
+
+    }
+
+    100% {
+        transform: translate(-37%, 0);
+
+
+
+    }
+
+
+}
+
+#openDialogBtn {
+    
+    display: flex;
+    justify-content: center;
+    margin: auto;
+    margin-top: 3%;
+    /* margin-left: 45%; */
+    padding: 12px 24px;
+    border: 2px dotted white;
+    border-radius: 8px;
+    background: #0d0d0d;
+    color: white;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+dialog {
+    margin-top: 10%;
+    margin-left: 38%;
+    border: 2px dotted white;
+    border-radius: 15px;
+    padding: 25px;
+    background: #0d0d0d;
+    color: #EDEDED;
+    max-width: max-content;
+    text-align: center;
+    
+    animation: scaleIn 0.3s ease;
+    overflow: auto;
+
+}
+
+#closeDialogBtn {
+    background: #0d0d0d;
+    color: #EDEDED;
+    border: none;
+    max-height: fit-content;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+
+@keyframes scaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+}
+
+#diahead {
+    margin: 1%;
+    margin-left: 0%;
+    display: inline-flex;
+}
+
+#diahead button {
+    margin-left: 50%;
+}
+
+#btech::placeholder {
+    opacity: 1;
+}
+
+
+
+#contact-logos {
+    
+display: flex;
+justify-content: center;
+margin: auto;
+gap: 10px;
+margin-top:1% ;
+padding: 1%;
+}
+
+.contact-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 16px;
+  text-decoration: none;
+  color: #ffffff; /* Muted grey */
+  background: rgba(22, 23, 23, 0.961);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  transition: all 0.3s ease;
+
+}
+
+.contact-item img {
+  width: 20px;
+  height: 20px;
+  filter: grayscale(100%); /* Keeps it minimalist until hover */
+  transition: filter 0.3s ease;
+  filter: invert(1);
+}
+
+.contact-item span {
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+/* Hover State */
+.contact-item:hover {
+  color:rgba(120, 144, 156);
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(120, 144, 156, 0.5);
+  transform: translateY(-3px);
+}
+
+.contact-item:hover img {
+  filter: invert(1);/* Brings color back to the icon on hover */
+}
+
+@media only screen and (max-width: 500px) {
+
+    #nptel li,
+    #infosys li,
+    #linked li {
+        list-style: none;
+    }
+
+    #react-root {
+        font-size: small;
+    }
+
+    #preloader {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        background-color: #0d0d0d;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    /* Loader spinner */
+    .loader {
+        width: 14vmin;
+        /* scales with screen width */
+        height: 14vmin;
+        border: 2px solid rgba(255, 255, 255, 0.1);
+        border-top: 3px solid #00e0d6;
+        /* modern cyan tone */
+        border-radius: 50%;
+        animation: spin 0.9s linear infinite;
+        box-shadow: 0 0 12px rgba(0, 224, 214, 0.3);
+    }
+
+    @keyframes spin {
+        from {
+            transform: rotate(0deg);
+        }
+
+        to {
+            transform: rotate(360deg);
+        }
+    }
+
+
+
+    #html {
+        scroll-behavior: smooth;
+        overflow: hidden;
+        margin: -1%;
+    }
+
+    #authoris {
+        height: 1%;
+        /* This part is important for centering */
+        display: grid;
+        place-items: center;
+    }
+    #everything{
+        margin-top: 1%;
+    }
+
+
+
+    #nav {
+
+        display: flex;
+        justify-content: center;
+        position: fixed;
+        overflow-x: scroll;
+        
+        scroll-behavior: smooth;
+        scrollbar-width: none;
+        scrollbar-color: rgba(229, 235, 233, 0.6);
+        height: 100%;
+        border-right: 2px solid #2c2b2b;
+        
+        height: 4%;
+        width: 100%;
+        z-index: 10;
+
+
+
+    }
+
+    #nav a {
+        /* padding-bottom: 25%;
+        padding-top: 25%;
+        padding-left: 5%;*/
+        font-size: 2%;
+
+    }
+
+    .typing-demo {
+        width: 210px;
+        animation: typing 2s steps(15), blink .5s step-end infinite alternate;
+        white-space: nowrap;
+        overflow: hidden;
+        border-right: 3px solid rgb(255, 255, 255);
+        font-family: monospace;
+        font-size: 20px;
+    }
+
+    @keyframes typing {
+        from {
+            width: 0
+        }
+    }
+
+    @keyframes blink {
+        50% {
+            border-color: transparent
+        }
+    }
+
+    #edu {
+        display: flex;
+        justify-content: center;
+        margin-left: 14%;
+    }
+
+
+    #i4 {
+        display: flex;
+        flex-direction: column;
+        
+        padding: 0%;
+        overflow: hidden;
+        margin-bottom: 0%;
+        padding-bottom: 0%;
+        list-style: disc;
+    }
+
+    #skills {
+        
+        overflow: hidden;
+
+    }
+
+    #contact td a {
+        display: flex;
+        flex-direction: column;
+        width: 50%;
+        height: 70%;
+    }
+
+
+    #contact,
+    footer {
+        display: flex;
+        flex-direction: column;
+        
+        padding-left: 5%;
+    }
+    footer{
+        font-size: xx-small;
+    }
+    #contactlogos img {
+        width: 50%;
+        height: 40%;
+    }
+
+    #contactlogos :hover {
+        width: 90%;
+        height: 70%;
+    }
+
+    #e4,
+    #e3,
+    #e2 {
+        animation: slideIn 1s ease-in-out;
+    }
+
+    #socials a {
+
+        width: max-content;
+        height: max-content;
+
+        animation: slideIn .85s ease-in-out;
+    }
+
+    #down {
+        animation: slideIn .85s ease-in-out;
+    }
+
+    #welcome {
+        animation: slideIn .85s ease-in-out;
+    }
+
+    #urlp,
+    #finalp,
+    #attendp,
+    #blogp,
+    #zocostop,
+    #prodp,
+    #paynouncep {
+        
+        animation: slideIn 1.7s ease-in-out;
+        max-width: 110%;
+        font-size: xx-small;
+        overflow-y: scroll;
+    }
+
+    #urlp li,
+    #finalp li,
+    #attendp li,
+    #blogp li,
+    #zocostop li,
+    #prodp li,
+    #paynounce li {
+        font-size: small;
+        overflow-y: scroll;
+    }
+
+    #contact {
+        animation: slideX 1s ease-in-out;
+
+    }
+
+    #linked,
+    #nptel,
+    #infosys {
+        margin-left: 7%;
+        width: 90%;
+        animation: slideX 1s ease-in-out;
+    }
+
+    #huihui {
+        animation: slideX 1s ease-in-out;
+
+    }
+
+    #ab {
+        font-size: smaller;
+        max-width: 100%;
+    }
+
+    #nav a {
+        animation: slideIn 0.85s ease-in-out;
+    }
+
+    #skillset img {
+        margin-left: -2.2%;
+
+    }
+
+    @keyframes slideIn {
+        0% {
+            transform: translateY(75%);
+            opacity: 0;
+        }
+
+        100% {
+            transform: translateY(0);
+            opacity: 1;
+        }
+    }
+
+    @keyframes slideX {
+        0% {
+            transform: translateX(100%);
+            opacity: 0;
+        }
+
+        100% {
+            transform: translateX(0);
+            opacity: 1;
+        }
+
+    }
+    .contact-item span {
+  font-size: .6rem;
+  font-weight: 500;
+}
+
+
+}
+
+@keyframes slideIn {
+    0% {
+        transform: translateY(75%);
+        opacity: 0;
+    }
+
+    100% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+@keyframes slideX {
+    0% {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+
+    100% {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@media only screen and (max-width: 1000px) {
+    
+    nav {
+        font-size: 50%;
+
+    }
+    .pimg{
+
+    margin: 2.5%;
+    padding: 2.5%;
+    width:95%;
+    height: 35%;
+    border-radius: 20px;
+    }
+ 
+/* 
+    #skills {
+        margin-left: 27px;
+        overflow: hidden;
+
+    }
+
+    #skillset img {
+        margin-left: -1.5%;
+    } */
+}
+
+@media only screen and (max-width: 1024px) {
+    #skills {
+        margin-left: 0%;
+        overflow: hidden;
+
+    }
+
+   
+    #edu{
+        margin: auto;
+        margin-left: 10%;
+    }
+    #proj{
+        margin-left: 0%;
+    }
+    
+}
+
+@media only screen and (min-width: 300px) and (max-width: 370px) {
+    .typing-demo {
+        width: 167px;
+        animation: typing 2s steps(15), blink .5s step-end infinite alternate;
+        white-space: nowrap;
+        overflow: hidden;
+        border-right: 3px solid rgb(255, 255, 255);
+        border-style: dotted;
+        border-bottom: none;
+        border-top: none;
+        border-left: none;
+        /* font-family: 'Dots'; */
+        font-size: 1em;
+    }
+
+    #ab {
+        padding: 10%;
+    }
+
+    #skills {  
+        overflow: hidden;
+    }
+
+    #skillset img {
+        margin-left: -2.5%;
+
+    }
+    #everything{
+        margin-top: 30%;
+    }
+
+    #contact {
+        scale: 83%;
+        padding: 1%;
+        display: flex;
+        flex-wrap: wrap;
+        font-size: small;
+    }
+ 
+
+    #n0 {
+        margin-top: 10%;
+        display: flex;
+        justify-content: center;
+        color: #FFFFFF;
+        /* Example for text */
+        font-family: 'DOTS';
+        font-weight: 900;
+
+    }
+}
+
+@media only screen and (min-width: 300px) and (max-width: 700px) {
+    #skills {
+        /* margin-left: 35px; */
+        overflow: hidden;
+
+    }
+
+    #skillset img {
+        margin-left: -2.5%;
+
+    }
+
+}
+
+@media only screen and (max-width: 1500px) {
+    #skills {
+        /* margin-left: 27px; */
+        overflow: hidden;
+
+    }
+
+    #skillset img {
+        margin-left: -1.15%;
+    }
+}

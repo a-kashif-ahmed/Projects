@@ -2,667 +2,375 @@
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portfolio</title>
-    <link rel="stylesheet" href="index.css">
-    <link rel="icon" type="image/x-icon" href="Resources/loogo(c).png">
-    <!-- Load jQuery first -->
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
-    <!-- Load custom JavaScript file after jQuery -->
-    <script src="index.js" defer></script>
-    <script>
-
-        fetch('https://api.ipify.org?format=json')
-            .then(res => res.json())
-            .then(data => {
-                // Send IP to your backend
-                fetch('https:///o?s=portfolio&f=portfolio', {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json'
-                    },
-                    body: JSON.stringify({
-                        ip: data.ip,
-                        source: "portfolio" // optional: helps track source
-                    })
-                });
-            })
-            .catch(err => console.error('Failed to fetch IP:', err));
-
-
-    </script>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Kashif Ahmed — Full-Stack Developer building reliable web, mobile and software products.">
+  <meta name="theme-color" content="#0A0A0A">
+  <title>Kashif Ahmed — Full-Stack Developer</title>
+  <link rel="icon" type="image/x-icon" href="Resources/loogo(c).png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&amp;family=Martian+Mono:wght@400&amp;family=Newsreader:ital,wght@1,300&amp;display=swap"
+    rel="stylesheet">
+  <script>document.documentElement.classList.add('js')</script>
+  <link rel="stylesheet" href="index.css">
+  <script src="index.js" defer></script>
 </head>
 
 <body>
-    <div id="preloader">
-        <div class="loader"></div>
-        <div class="loader-text">Hitting Server...</div>
+  <a class="skip-link" href="#main">Skip to content</a>
 
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#home" aria-label="Kashif Ahmed home">KA</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav"
+        aria-label="Open navigation">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Primary navigation">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#education">Education</a>
+        <a href="#certificates">Certificates</a>
+        <a href="#contact">Contact</a>
+        <a class="button button-small button-primary nav-resume" href="Resources/Kashif_Ahmed_A_Resume.pdf"
+          download="Kashif_Ahmed_Resume.pdf">Resume</a>
+      </nav>
     </div>
-    <nav id="nav" class="reveal">
+  </header>
 
-        <a href="#title" id="">Home</a>
-        <a href="#ab" id="">About Me</a>
-        <a href="#skill" id="">Skills</a>
-        <a href="#edu">Education</a>
-        <a href="#proj">Projects</a>
-        <!-- <a href="#freelance">Freelance</a> -->
-        <a href="#certi">Certificates</a>
-        <a href="Resources/Kashif_Ahmed_A_Resume.pdf" download="Resources/Kashif_Ahmed_Resume.pdf">Resume</a>
-        <a href="#contact" id="">Connect</a>
-        <!-- <a class="appsB">Apps ></a>
-           <div  class="mam">
-        <li><a href="Resources/paynounce.apk" download="Resources/paynounce.apk">Paynounce App</a></li>
-        <li><a href="Resources/FinTas.apk" download="Resources/FinTas.apk">Prodomo Timer App</a></li></div>
-         -->
-    </nav>
-    <div class="everything">
-
-
-        <div id="title">
-
-
-            <div id="authoris">
-                <h2 id="typnam" class="typing-demo">I'm Kashif Ahmed A</h2>
-                <!-- <label class="switch-container">
-                <input type="checkbox" onclick="myFunction()">
-                <span class="slider"></span>
-            </label> -->
-                <div id="react-root">
-
-                </div>
-
-            </div>
-
-            <div id="socials">
-                <a href="javascript:void(0)" data-url="https://urlshortner-kashif.vercel.app/p?s=email"
-                    onclick="window.open(this.getAttribute('data-url'), '_blank')" id="authoremail" target="_blank"><img
-                        src="Resources/email_nav.png" id="k1" /></a>
-                <a href="javascript:void(0)" data-url="https://urlshortner-kashif.vercel.app/p?s=linkedin"
-                    onclick="window.open(this.getAttribute('data-url'), '_blank')" target="_blank"
-                    id="authorlinked"><img src="Resources/linkedin_nav.png" id="k1" /></a>
-                <a href="javascript:void(0)" data-url="https://urlshortner-kashif.vercel.app/p?s=github"
-                    onclick="window.open(this.getAttribute('data-url'), '_blank')" target="_blank"
-                    id="authorgithub"><img src="Resources/git_nav.png" id="k1" /></a>
-                <!-- <a href="javascript:void(0)" data-url="https://urlshortner-kashif.vercel.app/p?s=mobile"
-                    onclick="window.open(this.getAttribute('data-url'), '_blank')" id="authormobile"><img
-                        src="Resources/mobile_nav.png" id="k1" class="nu" /></a> -->
-            </div>
+  <main id="main">
+    <section class="hero section" id="home">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <p class="eyebrow">Kashif Ahmed, Full-Stack Developer</p>
+          <h1>Building reliable digital products <em>from idea to production.</em></h1>
+          <p class="hero-description">I build scalable web applications, mobile products, APIs and practical
+            machine-learning solutions with a focus on clean architecture and real users.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#projects">View Projects</a>
+            <a class="button button-secondary" href="Resources/Kashif_Ahmed_A_Resume.pdf"
+              download="Kashif_Ahmed_Resume.pdf">Download Resume</a>
+          </div>
+          <div class="social-links" aria-label="Social links">
+            <a href="https://urlshortner-kashif.vercel.app/p?s=github" target="_blank"
+              rel="noopener noreferrer">GitHub</a>
+            <a href="https://urlshortner-kashif.vercel.app/p?s=linkedin" target="_blank"
+              rel="noopener noreferrer">LinkedIn</a>
+            <a href="https://urlshortner-kashif.vercel.app/p?s=email" target="_blank"
+              rel="noopener noreferrer">Email</a>
+          </div>
         </div>
-
-        <div id="ab" class="reveal">
-            <h4 id="n2">About Me:</h4>
-            <div class="abo">
-                <p>
-                <ul id="aba">Hi, I am Kashif Ahmed<br /><br />
-
-                    a Full-Stack Developer and tech enthusiast who specializes in turning ideas into scalable, secure,
-                    and production-ready digital products. I work across the stack to build applications that are not
-                    only functional, but reliable, performant, and designed with real users in mind</p>
-                    <br />
-                    <p>I’ve delivered projects ranging from a deep-learning–powered voting system using iris recognition
-                        to Zocosto, a complete multi-vendor eCommerce platform built with React, Node.js, Express,
-                        MongoDB, and deployed using NGINX. My experience includes cloud-based deployments, secure
-                        authentication systems, and RESTful API design, ensuring applications are fast, stable, and
-                        ready to scale.</p>
-                    <br />
-                    <p>I combine a strong foundation in data structures and algorithms (Java) with machine learning
-                        development in Python to solve complex problems efficiently. I value clean architecture,
-                        thoughtful design, and practical execution.</p>
-                </ul>
-                </p>
-                <img src="Resources/Profile.png" id="x2" title="A Kashif Ahmed" />
-            </div>
+        <div class="hero-visual reveal">
+          <div class="hero-orbit" aria-hidden="true"></div>
+          <div class="profile-frame">
+            <img src="Resources/Profile.png" alt="Kashif Ahmed" class="profile-image" width="320" height="400"
+              fetchpriority="high" onerror="this.remove()">
+          </div>
+          <div class="hero-note">
+            <span class="status-dot" aria-hidden="true"></span>
+            Web, mobile, backend and ML
+          </div>
         </div>
-        <h4 id="n2"> Skills :</h4>
-        <div id="skill"></div>
+      </div>
+    </section>
 
-        <div id="skills" class="reveal">
-            <div id="skills-wrapper">
-                <div id="skillset">
-                    <img src="Resources/c.svg" class="skimgs" id="s1" alt="" title="C Programming">
-                    <img src="Resources/python.svg" id="s2" alt="" title="Python">
-                    <img src="Resources/java2.png" id="s3" alt="" title="Java">
-                    <img src="Resources/html5.svg" id="s4" alt="" title="HTML5">
-                    <img src="Resources/css.svg" id="s9" alt="" title="CSS3">
-                    <img src="Resources/javascript.svg" id="s4" alt="" title="JavaScript">
-                    <img src="Resources/nodedotjs.svg" id="s6" alt="" title="Node.js">
-                    <img src="Resources/express.svg" id="s6" alt="" title="ExpressJs">
-                    <img src="Resources/nginx.svg" id="s6" alt="" title="Nginx">
-                    <img src="Resources/react.svg" id="s7" alt=" " title="React.js">
-                    <img src="Resources/nextdotjs.svg" id="s7" alt=" " title="Next.js">
-                    <img src="Resources/mysql.svg" id="s5" alt="" title="MySql">
-                    <img src="Resources/mongodb.svg" id="s5" alt="" title="MongoDB">
-                    <img src="Resources/flutter.svg" id="s8" alt="" title="Flutter">
-                    <img src="Resources/android.svg" id="s8" alt="" title="Android Development">
-                </div>
-                <span></span>
-                <div id="skillset">
-                    <img src="Resources/c.svg" class="skimgs" id="s1" alt="" title="C Programming">
-                    <img src="Resources/python.svg" id="s2" alt="" title="Python">
-                    <img src="Resources/java2.png" id="s3" alt="" title="Java">
-                    <img src="Resources/html5.svg" id="s4" alt="" title="HTML5">
-                    <img src="Resources/css.svg" id="s9" alt="" title="CSS3">
-                    <img src="Resources/javascript.svg" id="s4" alt="" title="JavaScript">
-                    <img src="Resources/nodedotjs.svg" id="s6" alt="" title="Node.js">
-                    <img src="Resources/express.svg" id="s6" alt="" title="ExpressJs">
-                    <img src="Resources/nginx.svg" id="s6" alt="" title="Nginx">
-                    <img src="Resources/react.svg" id="s7" alt=" " title="React.js">
-                    <img src="Resources/nextdotjs.svg" id="s7" alt=" " title="Next.js">
-                    <img src="Resources/mysql.svg" id="s5" alt="" title="MySql">
-                    <img src="Resources/mongodb.svg" id="s5" alt="" title="MongoDB">
-                    <img src="Resources/flutter.svg" id="s8" alt="" title="Flutter">
-                    <img src="Resources/android.svg" id="s8" alt="" title="Android Development">
-                </div>
-                <span></span>
-                <div id="skillset">
-                    <img src="Resources/c.svg" class="skimgs" id="s1" alt="" title="C Programming">
-                    <img src="Resources/python.svg" id="s2" alt="" title="Python">
-                    <img src="Resources/java2.png" id="s3" alt="" title="Java">
-                    <img src="Resources/html5.svg" id="s4" alt="" title="HTML5">
-                    <img src="Resources/css.svg" id="s9" alt="" title="CSS3">
-                    <img src="Resources/javascript.svg" id="s4" alt="" title="JavaScript">
-                    <img src="Resources/nodedotjs.svg" id="s6" alt="" title="Node.js">
-                    <img src="Resources/express.svg" id="s6" alt="" title="ExpressJs">
-                    <img src="Resources/nginx.svg" id="s6" alt="" title="Nginx">
-                    <img src="Resources/react.svg" id="s7" alt=" " title="React.js">
-                    <img src="Resources/nextdotjs.svg" id="s7" alt=" " title="Next.js">
-                    <img src="Resources/mysql.svg" id="s5" alt="" title="MySql">
-                    <img src="Resources/mongodb.svg" id="s5" alt="" title="MongoDB">
-                    <img src="Resources/flutter.svg" id="s8" alt="" title="Flutter">
-                    <img src="Resources/android.svg" id="s8" alt="" title="Android Development">
-                </div>
-                <span></span>
-                <div id="skillset">
-                    <img src="Resources/c.svg" class="skimgs" id="s1" alt="" title="C Programming">
-                    <img src="Resources/python.svg" id="s2" alt="" title="Python">
-                    <img src="Resources/java2.png" id="s3" alt="" title="Java">
-                    <img src="Resources/html5.svg" id="s4" alt="" title="HTML5">
-                    <img src="Resources/css.svg" id="s9" alt="" title="CSS3">
-                    <img src="Resources/javascript.svg" id="s4" alt="" title="JavaScript">
-                    <img src="Resources/nodedotjs.svg" id="s6" alt="" title="Node.js">
-                    <img src="Resources/express.svg" id="s6" alt="" title="ExpressJs">
-                    <img src="Resources/nginx.svg" id="s6" alt="" title="Nginx">
-                    <img src="Resources/react.svg" id="s7" alt=" " title="React.js">
-                    <img src="Resources/nextdotjs.svg" id="s7" alt=" " title="Next.js">
-                    <img src="Resources/mysql.svg" id="s5" alt="" title="MySql">
-                    <img src="Resources/mongodb.svg" id="s5" alt="" title="MongoDB">
-                    <img src="Resources/flutter.svg" id="s8" alt="" title="Flutter">
-                    <img src="Resources/android.svg" id="s8" alt="" title="Android Development">
-                </div>
-            </div>
+    <section class="section section-border" id="about">
+      <div class="container about-grid">
+        <div class="section-heading reveal">
+          <p class="eyebrow">About</p>
+          <h2>Technical depth, practical execution.</h2>
+        </div>
+        <div class="about-copy reveal">
+          <p>Hi, I’m Kashif Ahmed, a Full-Stack Developer and tech enthusiast focused on turning ideas into scalable,
+            secure and production-ready digital products.</p>
+          <p>I’ve worked across web, mobile, backend and machine learning projects — from a deep-learning-powered iris
+            recognition voting system to Zocosto, a multi-vendor ecommerce platform built with React, Node.js, Express
+            and MongoDB.</p>
+          <p>I combine a strong foundation in data structures and algorithms with practical Python, JavaScript and
+            mobile development experience. I value clean architecture, thoughtful interfaces and reliable execution.</p>
 
         </div>
-        <h4 id="n2"> Education :</h4>
-        <div id="edu">
+      </div>
+    </section>
 
-            <div id="i3">
-                <div id="btech" class="reveal">
-                    <div id="r6">
-                        <img src="Resources/grad.png" class="gradImg" />
-                        <h3>Bachelor's of Technology </h3>
-                        <h4>Computer Science & Engineering</h4>
-
-                        <h5>CGPA : 7.59/10</h6>
-
-                    </div>
-                </div>
-                <!-- <div id="inter">
-
-                    <img src="Resources/graduate_avatar.png" id="e3" alt="" title="PUC">
-
-                    <div id="r5">
-                        <h3>Narayana Junior College</h3>
-                        <h4>PCM</h4>
-                        <h5>Intermediate(PUC) </h5>
-                        <h5>CGPA : 7.73/10</h6>
-                            <p>close</p>
-                    </div>
-                </div>
-                <div id="ssc">
-
-
-                    <img src="Resources/graduate_avatar.png" id="e2" alt="" title="SSC">
-
-                    <div id="r4">
-                        <h3>Kiddys EM High School</h3>
-                        <h4>SSC</h4>
-                        <h5>Andhra Pradesh Secondary Board of Education</h5>
-                        <h5>CGPA : 9.5/10</h6>
-                            <p>close</p>
-                    </div>
-                </div> -->
-            </div>
+    <section class="section section-border" id="projects">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div>
+            <p class="eyebrow">Selected work</p>
+            <h2>Projects that show how I build.</h2>
+          </div>
+          <p>From full-stack platforms to mobile apps and machine-learning systems, each project demonstrates a
+            practical engineering problem solved with technology.</p>
         </div>
-        <h4 id="n2">PROJECTS:</h4>
-        <div id="proj">
 
-            <h4 id="n2">Web:</h4>
-            <div class="webproject ">
-                <div class="webproject reveal">
-                    <div id="zocostop">
-                        <img class="pimg" src="Resources\zfron.png" />
-                        <h3>Zocosto - multi-vendor Ecommerce website</h3>
-                        <!-- <img class="pimg" src="" /> -->
-                        <h5>Technologies Used : React, Nodejs, ExpressJs, MongoDB, TailwindCSS</h5>
-                        <li>Built a full-stack multi-vendor eCommerce website with dynamic product listings, vendor
-                            onboarding,
-                            and user ordering features</li>
-                        <li>Integrated OTP-based authentication using Nodemailer and implemented admin dashboard for
-                            vendor
-                            approval based on GST and Store Information</li>
-                        <li>Designed a responsive front-end using React and Tailwind CSS, ensuring seamless UX across
-                            devices
-                        </li>
-                        <li>Deployed on a VPS using Nginx as a reverse proxy, enabling secure, scalable hosting with
-                            custom
-                            domain
-                            integration</li>
-
-
-                        <ul><a href="https://zfron.vercel.app" target="_blank"><b>Demo &#8599;</b></a></a></ul>
-                    </div>
-                    <div id="blogp">
-                        <img class="pimg" src="Resources\blogspace.png" />
-                        <h3>Blogging App </h3>
-
-                        <h5>Technologies Used : Nodejs, ExpressJs, MongoDB, BootStrap</h5>
-                        <li>Developed a blogging platform enabling post creation, viewing, and commenting, boosting user
-                            engagement</li>
-                        <li> Secured accounts using SHA-256 hashing, protecting user data and enhancing authentication
-                            reliability
-                        </li>
-                        <li>Optimized backend efficiency with async functions and reusable templates, improving
-                            scalability
-                            by
-                            60%</li>
-
-                        <ul style="max-width: 2%;"><a href="https://github.com/a-kashif-ahmed/BlogSpace"><img
-                                    src="Resources/git_nav.png" style="filter: invert(1);" target="_blank" />Github
-                                Repo</a></ul>
-                    </div>
-                </div>
-                <div class="webproject reveal">
-                    <div id="urlp">
-                        <img class="pimg" src="Resources\urlshortener.png" />
-                        <h3>A URL Shortener with IP Tracking </h3>
-
-                        <h5>Technologies Used : Nodejs, ExpressJs, MongoDB</h5>
-                        <li>Custom URL Generation: Uses a unique short ID for easy link sharing</li>
-                        <li>IP Address Tracking: Integrates IP-based tracking to associate shortened links with user
-                            and stored securely in the MongoDB database
-                        </li>
-
-                        <li>Optimized for Performance: Developed with efficient asynchronous operations to ensure fast
-                            responses,
-                            even under high traffic</li>
-                        </li>
-                        <ul><a href="https://urlshortner-kashif.vercel.app/p?s=urlshort"><b>Demo &#8599;</b></a></ul>
-                    </div>
-                    <div id="attendp">
-                        <img class="pimg" src="Resources\attendProj.png" />
-                        <h3>Attendance Management System</h3>
-                        <h5> Technologies Used : HTML,CSS, PHP, JavaScript</h5>
-                        <li>Architected and developed a website using HTML, CSS, and JavaScript to record and track user
-                            attendance
-                        </li>
-                        <li>Deployed PHP on the backend to manage data storage and retrieval from a MySQL database,
-                            dynamically
-                            displaying total attendance for the academic year</li>
-                        <li> Successfully rolled out the system to 50% of the class, significantly enhancing attendance
-                            tracking
-                            efficiency
-                        </li>
-                        <ul hidden><a href="">Demo &rarr;</a></ul>
-                    </div>
-                </div>
-            </div>
-            <h4 id="n2">Apps:</h4>
-            <div class="appproject reveal">
-                <div id="zocostop">
-
-                    <h3>ShareTodos - Share and Stay Accountable</h3>
-                    <!-- <img class="pimg" src="" /> -->
-                    <h5>Technologies Used : Flutter, Node.js, Express.js, SQLite, PM2, Nginx</h5>
-                    <li>
-
-
-                        Built a collaborative todo and productivity application supporting personal and shared task
-                        management between friends</li>>
-                    <li>
-                        Implemented real-time task updates including create, edit, delete, recurring tasks, visibility
-                        toggles, and completion tracking</li>
-                    <li>Designed interactive analytics dashboards using FL Chart with cached productivity insights and
-                        friend activity tracking</li>
-                    <li>Integrated JWT-based authentication, friend request system, avatar assignment logic, and
-                        persistent local caching for optimized performance</li>
-                    <li>Prepared self-hosted deployment infrastructure using Linux servers, PM2 process management,
-                        Nginx reverse proxy, and Cloudflare-based global accessibility
-                    </li>
-
-
-                    <ul><a href="Resources/shareTodo.apk" download><b>Download &#8599;</b></a></a></ul>
-                </div>
-                <div id="paynouncep">
-                    <div style="width: 24%;color:rgb(155, 163, 239)">
-                        <marquee scrollAmount="3">Developing</marquee>
-                    </div>
-                    <h3>Forked Mind - Chess App</h3>
-                    <!-- <img class="pimg" src="" /> -->
-                    <h5>Technologies Used : Flutter</h5>
-                    <li>Role : Frontend Developer</li>
-                    <li>Chess App with unique Approach</li>
-                    <li>Stay tuned :)</li>
-                    <li style="list-style: none;">
-                        <a href="#" download class="btn-simple">
-                            <b>Coming Soon</b>
-                        </a>
-                    </li>
-                </div>
-                <div id="paynouncep">
-                    <div style="width: 23%;color:rgb(155, 163, 239)">
-                        <marquee scrollAmount="3">Brain Stroming</marquee>
-                    </div>
-                    <h3>Sleep Tracko - Passive Android Sleep Tracker</h3>
-                    <!-- <img class="pimg" src="" /> -->
-                    <h5>Technologies Used : Kotlin</h5>
-                    <li>Built a simple, zero-effort sleep tracking app that automatically estimates sleep duration based
-                        on phone usage patterns — no manual input required</li>
-                    <li>Displays the last 7 days of sleep in a clean, easy-to-read format and includes a home screen
-                        widget for quick daily insights.</li>
-                    <li>Developed a home screen widget that shows the latest night’s sleep at a glance, allowing users
-                        to check their progress instantly without opening the app</li>
-                    <li style="list-style: none;">
-                        <a href="Resources/sleepTracko.apk" download class="btn-simple">
-                            <b>Test App &#8599;</b>
-                        </a>
-                    </li>
-                </div>
-                <div id="paynouncep">
-                    <div style="width: 23%;color:rgb(155, 163, 239)">
-                        <marquee scrollAmount="3">Debugging</marquee>
-                    </div>
-                    <h3>Paynounce - Voice UPI alerts</h3>
-                    <!-- <img class="pimg" src="" /> -->
-                    <h5>Technologies Used : Flutter</h5>
-                    <li>Implements real-time detection and display of incoming transaction amounts</li>
-                    <li>Designed with a zero data-collection architecture, ensuring complete user privacy</li>
-                    <li>Ad-free application with no third-party tracking or analytics SDKs</li>
-                    <li>Optimized background processing and resource usage, maintaining low power consumption (~150
-                        mAh/day)</li>
-                    <li style="list-style: none;">
-                        <a href="Resources/paynounce.apk" download class="btn-simple">
-                            <b>Test App &#8599;</b>
-                        </a>
-                    </li>
-                </div>
-                <div id="prodp">
-                    <div style="width: 23%;color:rgb(155, 163, 239)">
-                        <marquee scrollAmount="3">Under Development</marquee>
-                    </div>
-                    <h3>Prodomo Timer</h3>
-                    <!-- <img class="pimg" src="" /> -->
-                    <h5>Technologies Used : Kotlin</h5>
-                    <li>Tracks productive time using an integrated activity timer</li>
-                    <li>Visualizes weekly productivity distribution through an interactive pie chart</li>
-                    <li>Includes a built-in to-do list for task planning and progress tracking</li>
-                    <li style="list-style: none;"><a href="Resources/FinTas.apk" download="Resources/FinTas.apk"><b>Test
-                                App &#8599;</b></a></li>
-                </div>
-            </div>
-            <h4 id="n2">Software:</h4>
-            <div class="softproject reveal">
-                <div id="finalp">
-                    <img class="pimg" src="Resources\MIRVS.png" />
-                    <h3>Modern Iris Recognition Voting System Using Deep Learning</h3>
-
-                    <h5>Language Used : Python</h5>
-                    <li> Engineered a system as a final semester project in collaboration with 4 team members
-                    </li>
-                    <li> Harnessed a CNN model to authenticate users by their irises and enable verified users to
-                        vote,achieving using preprocessed iris images for training and validation
-                    </li>
-                    <li> Contributed to the systems codebase and led iris data collection as a team member
-                    </li>
-                    <li> Leveraged Python libraries such as Keras, OpenCV, TensorFlow, and Scikit-learn in the
-                        development
-                        process</li>
-                    </li>
-                    <ul hidden><a href="">Demo &rarr;</a></ul>
-                </div>
-            </div>
-
+        <div class="filter-bar" role="group" aria-label="Filter projects">
+          <button class="filter-button is-active" type="button" data-filter="all" aria-pressed="true">All</button>
+          <button class="filter-button" type="button" data-filter="web" aria-pressed="false">Web</button>
+          <button class="filter-button" type="button" data-filter="mobile" aria-pressed="false">Mobile</button>
+          <button class="filter-button" type="button" data-filter="ml" aria-pressed="false">AI / ML</button>
+          <span class="filter-count" aria-live="polite">Showing 10 of 10</span>
         </div>
-        <!-- <h4 id="n2">FREELANCE:</h4>
-        <div id="freelance" class="reveal">
-            
-            <button id="openDialogBtn">Coming Soon...</button>
 
-            <dialog id="myDialog">
-                <div id="diahead">
-                    <h2 id="n2">Freelance Contributions:</h2><button id="closeDialogBtn">X</button>
-                </div>
-                <div>
-                    <h4>Hey Welcome</h4>
-                </div>
-
-            </dialog>
-
-
-        </div> -->
-        <h4 id="n2">Certificates:</h4>
-        <div id="certi">
-            <div id="i4" class="reveal">
-                <div id="nptel">
-                    <img src="Resources/certified_star.png" id="huihui" />
-                    <h3 id="n3">NPTEL</h3>
-                    <div id="c1">
-
-                        <h4>Cloud Computing</h4>
-                        <h5>Swayam Portal</h5>
-                        <li>Gained knowledge of IaaS, PaaS, and SaaS service models, including service level agreements
-                        </li>
-                        <ul></ul>
-                        <li>Acquired skills in large-scale data processing, data security, and storage solutions.
-                        </li>
-                        <br />
-                        <input type="button" id="cd1" value="View">
-                    </div>
-                </div>
-                <div id="infosys">
-                    <img src="Resources/certified_star.png" id="huihui" />
-                    <h3 id="n3">Infosys SpringBoard</h3>
-                    <div id="c1">
-                        <h4>Amazon Web Services Certification 2022</h4>
-                        <h5></h5>
-                        <li>Mastered data storage using S3, DynamoDB</li>
-                        <ul></ul>
-                        <li>Learned about Java APIs , how to host static websites on S3 and manage storage efficiently
-                            with
-                            S3</li>
-                        <br />
-                        <a href="https://www.linkedin.com/posts/a-kashif-ahmed_aws-infosysspringboard-fresher-activity-7222609229080055808-ck4C?utm_source=share&utm_medium=member_desktop"
-                            target="_blank"><input type="button" id="cd2" value="View"></a>
-                    </div>
-                </div>
-                <div id="linked">
-                    <img src="Resources/certified_star.png" id="huihui" />
-                    <h3 id="n3">LinkedIn Learning</h3>
-                    <div id="c2">
-                        <h4>Career Essentials in Data Analytics From Microsoft & LinkedIn</h4>
-                        <li>Cleaned and transformed data using Power Query and Power BI to create interactive dashboards
-                        </li>
-                        <ul></ul>
-                        <li>Analyzed 1,000 rows of data using Excel and Power BI, and learned advanced data analysis
-                            techniques in MS Access</li>
-                        <br />
-                        <a href="https://www.linkedin.com/posts/a-kashif-ahmed_certificate-activity-7234085382479298561-Cb-5?utm_source=share&utm_medium=member_desktop"
-                            target="_blank"><input type="button" id="cd3" value="View"></a>
-                    </div>
-                </div>
+        <div class="projects-grid">
+          <article class="project-card project-card-featured reveal s-12" data-category="web" data-tilt>
+            <div class="project-visual">
+              <img src="Resources/zfron.png" alt="" loading="lazy">
+              <span>Featured project</span><strong>Z</strong>
             </div>
+            <div class="project-body">
+              <div class="project-topline"><span class="project-type">Web, Full Stack</span><span>01</span></div>
+              <h3>Zocosto — Multi-vendor Ecommerce</h3>
+              <p>A complete multi-vendor ecommerce platform with vendor onboarding, authentication, admin controls and
+                production deployment.</p>
+              <ul class="project-highlights">
+                <li>Vendor onboarding and approval workflows</li>
+                <li>OTP authentication and RESTful APIs</li>
+                <li>React, Node.js, Express, MongoDB, TailwindCSS and NGINX</li>
+              </ul>
+              <div class="tag-list"><span>React</span><span>Node.js</span><span>Express</span><span>MongoDB</span></div>
+              <div class="project-actions"><a href="https://zfron.vercel.app" target="_blank"
+                  rel="noopener noreferrer">View Live Demo ↗</a></div>
+            </div>
+          </article>
+
+          <article class="project-card reveal s-7" data-category="web">
+            <div class="project-visual">
+              <img src="Resources/blogspace.png" alt="" loading="lazy">
+              <span></span><strong>BlogSpace</strong>
+            </div>
+            <div class="project-body">
+              <div class="project-topline"><span class="project-type">Web</span><span>02</span></div>
+              <h3>Blogging App</h3>
+              <p>A backend-driven blogging platform designed around posts, APIs and persistent data management.</p>
+              <div class="tag-list"><span>Node.js</span><span>Express</span><span>MongoDB</span><span>Bootstrap</span>
+              </div>
+              <div class="project-actions"><a href="https://github.com/a-kashif-ahmed/BlogSpace" target="_blank"
+                  rel="noopener noreferrer">View Source on GitHub ↗</a></div>
+            </div>
+          </article>
+
+          <article class="project-card reveal s-5" data-category="web">
+            <div class="project-visual">
+              <img src="Resources/urlshortener.png" alt="" loading="lazy">
+              <span>Featured project</span><strong>URL</strong>
+            </div>
+            <div class="project-body">
+              <div class="project-topline"><span class="project-type">Web</span><span>03</span></div>
+              <h3>URL Shortener</h3>
+              <p>A Node.js and MongoDB URL-shortening service built around a simple redirect and tracking workflow.</p>
+              <div class="tag-list"><span>Node.js</span><span>Express</span><span>MongoDB</span></div>
+              <div class="project-actions"><a href="https://urlshortner-kashif.vercel.app/p?s=urlshort" target="_blank"
+                  rel="noopener noreferrer">View Demo ↗</a></div>
+            </div>
+          </article>
+
+          <article class="project-card reveal s-5" data-category="web">
+            <div class="project-visual"><span>Management system</span><strong>A</strong></div>
+            <div class="project-body">
+              <div class="project-topline"><span class="project-type">Web</span><span>04</span></div>
+              <h3>Attendance Management System</h3>
+              <p>A web-based attendance management system built with a traditional PHP and JavaScript stack.</p>
+              <div class="tag-list"><span>HTML</span><span>CSS</span><span>PHP</span><span>JavaScript</span></div>
+            </div>
+          </article>
+
+          <article class="project-card reveal s-7" data-category="mobile">
+            <div class="project-visual"><i class="phone" aria-hidden="true"></i><span>Mobile +
+                backend</span><strong>S</strong></div>
+            <div class="project-body">
+              <div class="project-topline"><span class="project-type">Mobile</span><span>05</span></div>
+              <h3>ShareTodos — Share &amp; Stay Accountable</h3>
+              <p>A collaborative task app combining Flutter with a Node.js backend, SQLite and production process
+                tooling.</p>
+              <div class="tag-list"><span>Flutter</span><span>Node.js</span><span>SQLite</span><span>NGINX</span></div>
+              <div class="project-actions"><a href="Resources/shareTodo.apk" download>Download Android App ↗</a></div>
+            </div>
+          </article>
+
+          <article class="project-card reveal s-4" data-category="mobile">
+            <div class="project-visual"><i class="phone" aria-hidden="true"></i><span>Mobile
+                game</span><strong>FM</strong></div>
+            <div class="project-body">
+              <div class="project-topline"><span class="project-type">Mobile</span><span>06</span></div>
+              <h3>Forked Mind — Chess App</h3>
+              <p>A Flutter-based chess application focused on delivering a dedicated mobile gameplay experience.</p>
+              <div class="tag-list"><span>Flutter</span></div>
+              <div class="project-actions"><a href="#contact">Ask about the project</a></div>
+            </div>
+          </article>
+
+          <article class="project-card reveal s-4" data-category="mobile">
+            <div class="project-visual"><i class="phone" aria-hidden="true"></i><span>Android</span><strong>ST</strong>
+            </div>
+            <div class="project-body">
+              <div class="project-topline"><span class="project-type">Mobile</span><span>07</span></div>
+              <h3>Sleep Tracko</h3>
+              <p>A passive Android sleep-tracking concept built in Kotlin.</p>
+              <div class="tag-list"><span>Kotlin</span><span>Android</span></div>
+              <div class="project-actions"><a href="Resources/sleepTracko.apk" download>Download Test App ↗</a></div>
+            </div>
+          </article>
+
+          <article class="project-card reveal s-4" data-category="mobile">
+            <div class="project-visual"><i class="phone" aria-hidden="true"></i><span>Accessibility
+                utility</span><strong>P</strong></div>
+            <div class="project-body">
+              <div class="project-topline"><span class="project-type">Mobile</span><span>08</span></div>
+              <h3>Paynounce — Voice UPI Alerts</h3>
+              <p>A Flutter utility designed to provide voice-based UPI transaction alerts.</p>
+              <div class="tag-list"><span>Flutter</span></div>
+              <div class="project-actions"><a href="Resources/paynounce.apk" download>Download Test App ↗</a></div>
+            </div>
+          </article>
+
+          <article class="project-card reveal s-5" data-category="mobile">
+            <div class="project-visual"><i class="phone"
+                aria-hidden="true"></i><span>Productivity</span><strong>PT</strong></div>
+            <div class="project-body">
+              <div class="project-topline"><span class="project-type">Mobile</span><span>09</span></div>
+              <h3>Prodomo Timer</h3>
+              <p>A Kotlin-based productivity timer application.</p>
+              <div class="tag-list"><span>Kotlin</span><span>Android</span></div>
+              <div class="project-actions"><a href="Resources/FinTas.apk" download>Download Test App ↗</a></div>
+            </div>
+          </article>
+
+          <article class="project-card reveal s-7" data-category="ml" data-tilt>
+            <div class="project-visual"><i class="iris" aria-hidden="true"></i><span>AI / Machine
+                Learning</span><strong>IR</strong></div>
+            <div class="project-body">
+              <div class="project-topline"><span class="project-type">Software, AI / ML</span><span>10</span></div>
+              <h3>Modern Iris Recognition Voting System</h3>
+              <p>A deep-learning-powered voting system concept using iris recognition, developed in Python.</p>
+              <div class="tag-list"><span>Python</span><span>Deep Learning</span><span>Computer Vision</span></div>
+              <div class="project-actions"><a href="#contact">Discuss the project</a></div>
+            </div>
+          </article>
         </div>
+      </div>
+    </section>
+
+    <section class="section section-border" id="skills">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div>
+            <p class="eyebrow">Toolkit</p>
+            <h2>Technologies I work with.</h2>
+          </div>
+          <p>Organized by the kind of problem each technology helps solve.</p>
+        </div>
+        <div class="skills-stage">
+          <div class="skill-sphere" role="group" aria-label="Technology sphere. Drag to rotate."></div>
+          <p class="sphere-label" aria-live="off">Drag to rotate. Hover a group to bring it forward.</p>
+        </div>
+        <div class="skills-grid">
+          <article class="skill-group reveal"><span class="skill-index">01</span>
+            <h3>Frontend</h3>
+            <div class="tag-list">
+              <span>React</span><span>Next.js</span><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+          </article>
+          <article class="skill-group reveal"><span class="skill-index">02</span>
+            <h3>Backend</h3>
+            <div class="tag-list"><span>Node.js</span><span>Express</span><span>PHP</span><span>REST APIs</span></div>
+          </article>
+          <article class="skill-group reveal"><span class="skill-index">03</span>
+            <h3>Data</h3>
+            <div class="tag-list"><span>MongoDB</span><span>MySQL</span><span>SQLite</span></div>
+          </article>
+          <article class="skill-group reveal"><span class="skill-index">04</span>
+            <h3>Mobile</h3>
+            <div class="tag-list"><span>Flutter</span><span>Android</span><span>Kotlin</span></div>
+          </article>
+          <article class="skill-group reveal"><span class="skill-index">05</span>
+            <h3>Languages</h3>
+            <div class="tag-list"><span>Java</span><span>Python</span><span>C</span></div>
+          </article>
+          <article class="skill-group reveal"><span class="skill-index">06</span>
+            <h3>Infrastructure</h3>
+            <div class="tag-list"><span>NGINX</span><span>PM2</span><span>Linux</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-border" id="education">
+      <div class="container narrow-container">
+        <div class="section-heading reveal">
+          <p class="eyebrow">Education</p>
+          <h2>Academic foundation.</h2>
+        </div>
+        <article class="timeline-card reveal">
+          <div class="timeline-marker" aria-hidden="true"></div>
+          <div>
+            <p class="timeline-meta">Bachelor's Degree</p>
+            <h3>Bachelor's of Technology</h3>
+            <p>Computer Science &amp; Engineering</p><strong>CGPA: 7.59 / 10</strong>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section section-border" id="certificates">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div>
+            <p class="eyebrow">Credentials</p>
+            <h2>Certifications &amp; learning.</h2>
+          </div>
+        </div>
+        <div class="cert-grid">
+          <article class="certificate-card reveal"><span class="certificate-number">01</span>
+            <p class="certificate-issuer">NPTEL, Swayam Portal</p>
+            <h3>Cloud Computing</h3><a
+              href="https://www.linkedin.com/posts/a-kashif-ahmed_aws-infosysspringboard-fresher-activity-7222609229080055808-ck4C"
+              target="_blank" rel="noopener noreferrer">View Credential ↗</a>
+          </article>
+          <article class="certificate-card reveal"><span class="certificate-number">02</span>
+            <p class="certificate-issuer">Infosys SpringBoard</p>
+            <h3>Amazon Web Services Certification 2022</h3><a
+              href="https://www.linkedin.com/posts/a-kashif-ahmed_certificate-activity-7234085382479298561-Cb-5"
+              target="_blank" rel="noopener noreferrer">View Credential ↗</a>
+          </article>
+          <article class="certificate-card reveal"><span class="certificate-number">03</span>
+            <p class="certificate-issuer">LinkedIn Learning</p>
+            <h3>Career Essentials in Data Analytics From Microsoft &amp; LinkedIn</h3><a href="https://www.linkedin.com"
+              target="_blank" rel="noopener noreferrer">View Credential ↗</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-section" id="contact">
+      <div class="container contact-card reveal">
         <div>
-            <h4 id="n2">Connect with Me : </h4>
-            <div id="contact" class="reveal">
-                <div id="contact-logos">
-                    <a href="https://urlshortner-kashif.vercel.app/p?s=email" class="contact-item" target="_blank">
-                        <img src="Resources/email_nav.png" alt="Email">
-                        <span>Email</span>
-                    </a>
-                    <a href="https://urlshortner-kashif.vercel.app/p?s=whatsapp" class="contact-item" target="_blank">
-                        <img src="Resources/whatsapp.png" alt="WhatsApp">
-                        <span>WhatsApp</span>
-                    </a>
-                    <a href="https://urlshortner-kashif.vercel.app/p?s=linkedin" class="contact-item" target="_blank">
-                        <img src="Resources/linkedin_nav.png" alt="LinkedIn">
-                        <span>LinkedIn</span>
-                    </a>
-                </div>
-            </div>
-            <!-- <h1 id="n2">OR</h1>
-                <h3 id="n0" style="max-width:11%; margin: 10%; word-spacing: 100%;">Just Send Details:</h3><br/>
-                
-                <div id="ucm">
-                    <form action="https://formspree.io/f/xqapvged" method="post">
-                        <table>
-                            <tr>
-                                <td>Name :</td>
-                                <td><input id="name" name="name" type="text" placeholder="Name" required /></td>
-                            </tr>
-                            <tr>
-                                <td>Email :</td>
-                                <td><input id="email" name="email" type="email" placeholder="Email" required /></td>
-                            </tr>
-                            <tr>
-                                <td>Contact No :</td>
-                                <td><input id="mobile" name="contacy" type="number" placeholder="Mobile" required />
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>Subject :</td>
-                                <td><input  id="subject" name="subject" type="text" placeholder="Subject" required />
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>Requirement :</td>
-                                <td ><select  style="border: 1px dotted white; color: gray;" name="service" id="service-type" required>
-                                        <option  value="default">Select</option>
-                                        <option value="Website_dev">Develop a website</option>
-                                        <option value="App_dev">Develop an App</option>
-                                        <option value="fix_bugs">Fix broken app/site</option>
-                                        <option value="Software_dev">Develop a software</option>
-                                    </select></td>
-                            </tr>
-                            <tr>
-                                <td>Mini Description : </td>
-                                <td>
-                                    <textarea style="color: gray;" placeholder="Describe in few words" name="desc" rows="3" cols="20"></textarea>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>Deadline: (UTC)</td>
-                                <td><input type="datetime-local" name="Deadline"></td>
-                            </tr>
-                            <tr>
-                                <td></td>
-                                <td><input type="submit" /></td>
-                            </tr>
-                        </table>
-                        <a id="alt-form" target="_blank" href="https://forms.gle/vG2RDLKGYiDv5XgL6">
-                            <p>Form not working? Click</p>
-                        </a>
-                        
-                    </form>
-                </div> -->
+          <p class="eyebrow">Let’s connect</p>
+          <h2>Have a project or opportunity in mind?</h2>
+          <p>I’m open to development opportunities, collaborations and interesting technical projects.</p>
         </div>
+        <div class="contact-actions">
+          <a class="button button-primary" href="https://urlshortner-kashif.vercel.app/p?s=email" target="_blank"
+            rel="noopener noreferrer">Get in Touch</a>
+          <div class="contact-links"><a href="https://urlshortner-kashif.vercel.app/p?s=whatsapp" target="_blank"
+              rel="noopener noreferrer">WhatsApp</a><a href="https://urlshortner-kashif.vercel.app/p?s=linkedin"
+              target="_blank" rel="noopener noreferrer">LinkedIn</a><a
+              href="https://urlshortner-kashif.vercel.app/p?s=github" target="_blank"
+              rel="noopener noreferrer">GitHub</a></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>Kashif Ahmed</strong><span>Full-Stack Developer</span></div>
+      <div class="footer-links"><a href="#home">Back to top ↑</a><span>© 2026 Kashif Ahmed</span></div>
     </div>
-    </div>
-    <footer> &circledR; &nbsp;All Rights Reserved - Kashif Ahmed A </footer>
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-    <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
-    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
-    <script>
-        const { useState, useEffect } = React;
-
-
-        const App = () => {
-            const [textIndex, setTextIndex] = useState(0);
-            const [isVisible, setIsVisible] = useState(true);
-            const texts = ["Full-Stack Web Dev", "Application Dev", "AI Dev"];
-
-            useEffect(() => {
-                const interval = setInterval(() => {
-                    setIsVisible(false); // Fade out
-                    setTimeout(() => {
-                        setTextIndex((prevIndex) => (prevIndex + 1) % texts.length);
-                        setIsVisible(true); // Fade in
-                    }, 500);
-                }, 3000);
-                return () => clearInterval(interval);
-            }, []);
-
-            return React.createElement(
-                "h4",
-                {
-                    className: `duration-700 ease-in-out transition-all transform ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-2"
-                        }  font-bold text-[#c5a059]`
-                },
-                texts[textIndex]
-            );
-        };
-
-        const root = ReactDOM.createRoot(document.getElementById('react-root'));
-        root.render(React.createElement(App));
-
-
-        // --- 2. Universal Scroll Animation (Intersection Observer) ---
-        const observerOptions = { threshold: 0.15 };
-
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach((entry) => {
-                if (entry.isIntersecting) {
-                    // Reveal: Remove hidden state, add visible state
-                    entry.target.classList.remove('opacity-0', 'translate-y-10', 'scale-95');
-                    entry.target.classList.add('opacity-100', 'translate-y-0', 'scale-100');
-                    observer.unobserve(entry.target); // Animate only once
-                }
-            });
-        }, observerOptions);
-
-        // Initialize animations on load
-        document.addEventListener("DOMContentLoaded", () => {
-            const revealElements = document.querySelectorAll('.reveal');
-            revealElements.forEach((el) => {
-                // Apply Tailwind base classes for the "hidden" state
-                el.classList.add('transition-all', 'duration-1000', 'ease-out', 'opacity-0', 'translate-y-10', 'scale-95');
-                observer.observe(el);
-            });
-
-        });
-
-
-        // --- 3. Dialog / Modal Logic ---
-        const openDialogBtn = document.getElementById('openDialogBtn');
-        const closeDialogBtn = document.getElementById('closeDialogBtn');
-        const myDialog = document.getElementById('myDialog');
-
-        if (openDialogBtn) {
-            openDialogBtn.addEventListener('click', () => {
-                myDialog.showModal();
-                // Tailwind v4 backdrop styling
-                myDialog.classList.add('backdrop:backdrop-blur-md', 'backdrop:bg-black/40');
-            });
-        }
-
-        if (closeDialogBtn) {
-            closeDialogBtn.addEventListener('click', () => myDialog.close());
-        }
-    </script>
-
+  </footer>
 </body>
-
 
 </html>
