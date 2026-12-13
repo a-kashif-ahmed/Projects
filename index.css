@@ -309,7 +309,6 @@ main{counter-reset:sec}
 .sphere-label.is-name{color:var(--text)}
 @media (max-width:760px){.skill-sphere{--tile:44px}}
 .hero{overflow-x:clip}
-
 /* Image shows faintly behind the letter; on hover the letter fades out and the image comes up to 90% */
 .project-visual img{opacity:.25;transition:transform .8s var(--ease),opacity .5s var(--ease)}
 .project-card:hover .project-visual img,
@@ -328,3 +327,18 @@ main{counter-reset:sec}
   .project-visual img{opacity:.9}
   .project-visual strong{opacity:0}
 }
+/* ===== Preloader ===== */
+#preloader{position:fixed;inset:0;z-index:9999;display:none;place-content:center;justify-items:center;gap:26px;background:var(--bg);transition:opacity .6s var(--ease),visibility .6s,transform .9s var(--ease)}
+.js #preloader{display:grid}
+.js.is-loading{overflow:hidden}
+#preloader.is-exiting{opacity:0;visibility:hidden;transform:scale(1.04)}
+.pl-scene{position:relative;width:132px;aspect-ratio:1;display:grid;place-items:center;perspective:520px;transform-style:preserve-3d}
+.pl-ring{position:absolute;inset:0;border-radius:50%;border:1px solid var(--border-strong)}
+.pl-ring-a{transform:rotateX(72deg);animation:gyroA 2.6s linear infinite;background:radial-gradient(circle at 50% 0,var(--accent) 0 3px,transparent 4px);filter:drop-shadow(0 0 8px rgba(168,194,240,.6))}
+.pl-ring-b{inset:12%;transform:rotateY(72deg);animation:gyroB 4s linear infinite}
+.pl-mark{font:300 28px/1 Archivo,system-ui,sans-serif;font-stretch:125%;letter-spacing:.04em;color:transparent;-webkit-text-stroke:1px var(--text-2)}
+.pl-bar{width:120px;height:1px;background:var(--border);overflow:hidden}
+.pl-bar::after{content:'';display:block;height:100%;background:var(--text-2);transform:scaleX(var(--p,.15));transform-origin:left;transition:transform .5s var(--ease)}
+.pl-text{margin:0;font:400 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.pl-text::after{content:'...';display:inline-block;width:0;overflow:hidden;vertical-align:bottom;animation:plDots 1.2s steps(4) infinite}
+@keyframes plDots{to{width:3ch}}

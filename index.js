@@ -31,7 +31,31 @@
     });
     split(h1);
   }
+  // Preloader: waits for load and fonts (min 0.9s, max 6s), then reveals the hero
+const loader = $('#preloader');
+const startPage = () => {
+  root.classList.remove('is-loading');
   requestAnimationFrame(() => root.classList.add('is-ready'));
+};
+if (!loader) startPage();
+else {
+  const t0 = performance.now();
+  let done = false;
+  loader.style.setProperty('--p', .5);
+  const finish = () => {
+    if (done) return;
+    done = true;
+    loader.style.setProperty('--p', 1);
+    setTimeout(() => {
+      loader.classList.add('is-exiting');
+      startPage();
+      setTimeout(() => loader.remove(), 1000);
+    }, reduced ? 0 : Math.max(0, 900 - (performance.now() - t0)));
+  };
+  const loaded = document.readyState === 'complete' ? Promise.resolve() : new Promise(r => addEventListener('load', r, { once: true }));
+  Promise.all([loaded, document.fonts ? document.fonts.ready : 0]).then(finish);
+  setTimeout(finish, 6000);
+}
 
   // Header: solid after scrolling, hides on the way down, returns on the way up.
   let lastY = scrollY;
